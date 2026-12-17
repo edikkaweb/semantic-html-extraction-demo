@@ -1,0 +1,132 @@
+{
+  "zip_sha256": "34e823e1cb395c50ae6cf87ed56fac75c80aee8dfe2d273aede87893d1199fbe",
+  "controls": {
+    "versions": {
+      "trafilatura": "2.4.0",
+      "jusText": "3.0.2",
+      "lxml": "6.2.1"
+    },
+    "fr": {
+      "table": {
+        "archive_B_heads": 0,
+        "replay_B_heads": 4,
+        "replay_B_without_thead_heads": 0,
+        "replay_A_B_xml_equal": true
+      },
+      "original_count": 6,
+      "justext_empty": 6,
+      "longest_block": 180,
+      "caveat_A_and_B": {
+        "200": {
+          "initial": "neargood",
+          "chars": 0,
+          "claim": false,
+          "caveat": false
+        },
+        "201": {
+          "initial": "good",
+          "chars": 653,
+          "claim": true,
+          "caveat": true
+        }
+      }
+    },
+    "en": {
+      "table": {
+        "archive_B_heads": 0,
+        "replay_B_heads": 4,
+        "replay_B_without_thead_heads": 0,
+        "replay_A_B_xml_equal": true
+      },
+      "original_count": 6,
+      "justext_empty": 6,
+      "longest_block": 171,
+      "caveat_A_and_B": {
+        "200": {
+          "initial": "neargood",
+          "chars": 0,
+          "claim": false,
+          "caveat": false
+        },
+        "201": {
+          "initial": "good",
+          "chars": 247,
+          "claim": false,
+          "caveat": false
+        }
+      }
+    }
+  },
+  "suite": {
+    "documents": 12,
+    "comparisons": 84,
+    "by_tool": {
+      "readability": {
+        "archive": "0.6.0",
+        "replay": "0.6.0",
+        "same": 12,
+        "both_empty": 0
+      },
+      "trafilatura": {
+        "archive": "2.2.0",
+        "replay": "2.4.0",
+        "same": 10,
+        "both_empty": 0
+      },
+      "readability_lxml": {
+        "archive": "0.8.4.1",
+        "replay": "0.9",
+        "same": 12,
+        "both_empty": 0
+      },
+      "newspaper4k": {
+        "archive": "0.9.3.1",
+        "replay": "0.9.6.1",
+        "same": 12,
+        "both_empty": 0
+      },
+      "justext": {
+        "archive": "3.0.2",
+        "replay": "3.0.2",
+        "same": 12,
+        "both_empty": 12
+      },
+      "html2text": {
+        "archive": "2025.4.15",
+        "replay": "2025.4.15",
+        "same": 12,
+        "both_empty": 0
+      },
+      "markdownify": {
+        "archive": "1.2.2",
+        "replay": "1.2.4",
+        "same": 12,
+        "both_empty": 0
+      }
+    },
+    "identical_verdicts": 82,
+    "changes": [
+      {
+        "id": "table-en-2",
+        "tool": "trafilatura",
+        "fields": {
+          "column_header_relation": [
+            "not_explicit",
+            "explicit"
+          ]
+        }
+      },
+      {
+        "id": "table-fr-2",
+        "tool": "trafilatura",
+        "fields": {
+          "column_header_relation": [
+            "not_explicit",
+            "explicit"
+          ]
+        }
+      }
+    ],
+    "repeated_run_identical": true
+  }
+}

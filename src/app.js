@@ -10,14 +10,14 @@ if(form) form.addEventListener('submit',event=>{
   const target = `cases/${body.dataset.ui}-${values.get('family')}-${values.get('document')}-${values.get('tool')}.html#comparison`;
   location.assign(new URL(target,base));
 });
-if(form && location.search){
+if((form || body.dataset.page==='index') && location.search){
   const params = new URLSearchParams(location.search);
   const state = {family:body.dataset.family,document:body.dataset.document,tool:body.dataset.tool,ui:body.dataset.ui};
   let invalid = false;
-  for(const [key,value] of params){if(!allowed[key]?.includes(value) || params.getAll(key).length!==1) invalid=true;else state[key]=value;}
+  for(const [key,value] of params){if(!Object.hasOwn(allowed,key) || !allowed[key].includes(value) || params.getAll(key).length!==1) invalid=true;else state[key]=value;}
   if(invalid){
     const notice = document.getElementById('parameter-notice');notice.hidden=false;
-    notice.textContent=body.dataset.ui==='en'?'Unknown or repeated parameter. The comparison shown below remains selected. Choose another combination or use the complete index.':'Paramètre inconnu ou répété. La comparaison ci-dessous reste sélectionnée. Choisissez une autre combinaison ou utilisez l’index complet.';
+    notice.textContent=body.dataset.ui==='en'?'Unknown or repeated parameter. Use the complete index to choose a comparison.':'Paramètre inconnu ou répété. Choisissez une comparaison dans l’index complet.';
   }else{
     location.replace(new URL(`cases/${state.ui}-${state.family}-${state.document}-${state.tool}.html#comparison`,base));
   }

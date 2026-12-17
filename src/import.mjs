@@ -122,7 +122,7 @@ export function derive({files, manifest}) {
     if (!page.deterministic_replay) assert(raw.nondeterministic_outputs?.newspaper4k?.first && raw.nondeterministic_outputs?.newspaper4k?.replay, 'Missing unstable outputs');
     return {...page, input, rawPath, raw, sourceIndex: index, archivedOn: '2026-09-11', archiveDateSource: 'real-pages/results.json#/sampling/method'};
   });
-  return {demoVersion: '1.0.0', provenance: {...pin, manifestSha256: hash(files.get('manifest.json')), verifiedMembers: manifest.files.length},
+  return {demoVersion: '1.1.0', provenance: {...pin, manifestSha256: hash(files.get('manifest.json')), verifiedMembers: manifest.files.length},
     executedAt: results.executed_at, evaluatedOn: revised.reviewed_on, versions: results.tool_versions, cases,
     real: {...real, pages}, counterTests: results.evaluator_counter_tests, determinism: results.determinism_control,
     mapping: {verdicts: 'results.json#/cases/*/evaluation/relation/* (copied verbatim)', outputs: 'Unmodified strings from each raw output, addressed by output_field',

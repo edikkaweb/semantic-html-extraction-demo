@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {root} from './import.mjs';
 const port=Number(process.env.PORT||4180), prefix='/semantic-html-extraction-demo/';
-const mime={'.html':'text/html; charset=utf-8','.txt':'text/plain; charset=utf-8','.md':'text/plain; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/plain; charset=utf-8','.py':'text/plain; charset=utf-8','.svg':'image/svg+xml','.zip':'application/zip'};
+const mime={'.csv':'text/csv; charset=utf-8','.html':'text/html; charset=utf-8','.txt':'text/plain; charset=utf-8','.md':'text/plain; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/plain; charset=utf-8','.py':'text/plain; charset=utf-8','.svg':'image/svg+xml','.zip':'application/zip'};
 http.createServer((req,res)=>{
  let url;try{url=decodeURIComponent(new URL(req.url,'http://localhost').pathname);}catch{res.writeHead(400).end();return;}
  if(url==='/'){res.writeHead(302,{Location:prefix}).end();return;}

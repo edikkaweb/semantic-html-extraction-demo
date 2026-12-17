@@ -1,13 +1,21 @@
-# HTML sémantique : comparer ce que les outils conservent
+# Extraction du HTML sémantique · Semantic HTML extraction
 
-Démonstration publique d’Edikka / Bertrand Morel. **Interface 1.0.0**, bilingue FR/EN, pour explorer des résultats archivés — aucune extraction ne s’exécute pendant la visite ou le build.
+**[Faire les trois essais sur Edikka](https://www.edikka.com/bibliotheque/extraction-html-semantique#experiment) · [Try the Edikka lab in English](https://www.edikka.com/en/library/semantic-html-experiment#experiment)**
 
-- [Explorer la démo](https://edikkaweb.github.io/semantic-html-extraction-demo/)
+[Preuves FR](https://edikkaweb.github.io/semantic-html-extraction-demo/) · [Evidence EN](https://edikkaweb.github.io/semantic-html-extraction-demo/index-en.html)
+
+Edikka propose les pronostics et l’essai sur votre HTML avec Readability. Ce dépôt conserve les sources, les données archivées et les moyens de vérifier les 42 comparaisons. Chaque langue d’interface donne accès aux deux langues du corpus. L’édition 1.1.0 du dossier ne modifie aucun résultat. Les outils n’ont évalué aucune réponse d’IA.
+
+The Edikka lab offers three predictions and a browser-only test with Readability. This repository preserves the source, frozen outputs and verification steps for all 42 pairs. Both interface languages cover both document languages. Evidence release 1.1.0 leaves every observation unchanged. This study did not evaluate AI answers.
+
+- [Rejeu du 17 décembre 2026 · Replay of 17 December 2026](docs/replay/README.md) — **82/84**. Seuls les deux tableaux B changent avec Trafilatura 2.4.0. Only the two B tables change with Trafilatura 2.4.0.
+- [Protocole / Reproduction](docs/REPRODUCTION.md)
+- [Contrôles / Tests](docs/TESTING.md)
 - [Instrument dans la bibliothèque Edikka](https://www.edikka.com/bibliotheque#instrument-semantic-html-extraction)
 - [Article source](https://www.edikka.com/insights/developpement-web/accessibilite-seo-ia-html-semantique)
 - [Paquet public 1.2.1](https://www.edikka.com/docbd/data/semantic-html-extraction-v1.2.1.zip) · [référence permanente](https://doi.org/10.5281/zenodo.22867103)
 
-![Aperçu de la démonstration Edikka](docs/preview.jpg)
+
 
 ## Démarrage
 
@@ -19,11 +27,19 @@ npm test
 npm run serve
 ```
 
+Dans `dist`, vérifier les empreintes avec `shasum -a 256 -c SHA256SUMS.txt`. From `dist`, the same command verifies all published checksums.
+
 Ouvrir `http://127.0.0.1:4180/semantic-html-extraction-demo/`. Le serveur local reproduit volontairement le chemin d’un projet GitHub Pages. `PORT=4181 npm run serve` permet de changer le port.
 
 Les 42 combinaisons famille × langue de document × outil ont chacune deux variantes sur la même page. L’interface FR/EN produit 84 pages de comparaison. Chaque page reste complète sans JavaScript ; l’index permet alors de changer de comparaison. JavaScript améliore les sélecteurs, sans charger de données distantes.
 
-[Exemple de lien direct](https://edikkaweb.github.io/semantic-html-extraction-demo/cases/fr-caveat-fr-readability.html#comparison). La langue de l’interface est distincte de celle du document. Une URL de type `?family=table&document=en&tool=trafilatura&ui=fr` est aussi comprise lorsque JavaScript est actif. Les paramètres inconnus ou répétés affichent un message et conservent la comparaison courante ; sans JS, utiliser les liens statiques de l’index.
+[Exemple de lien direct](https://edikkaweb.github.io/semantic-html-extraction-demo/cases/fr-caveat-fr-readability.html#comparison). La langue de l’interface est distincte de celle du document. Une URL de type `?family=table&document=en&tool=trafilatura&ui=fr` est aussi comprise lorsque JavaScript est actif. Les paramètres inconnus ou répétés affichent un message sans changer de page ; sans JS, utiliser les liens statiques de l’index.
+
+[84 résultats · CSV / 84 results · CSV](https://edikkaweb.github.io/semantic-html-extraction-demo/data/results.csv)
+
+Une ligne par document et par outil. Les deux dernières colonnes ouvrent la même comparaison en français ou en anglais. Le statut `no_output` signifie que l’outil n’a renvoyé aucun texte. Les mesures vides ne sont pas des zéros.
+
+One row per document and tool. The last two columns link to the same comparison in French and English. A `no_output` status means the tool returned no text. Blank measurements are not zeroes.
 
 ## Sources et intégrité
 
@@ -32,7 +48,7 @@ Les 42 combinaisons famille × langue de document × outil ont chacune deux vari
 | Protocole d’extraction | 1.2.0 |
 | Paquet corrigé | 1.2.1 |
 | Évaluation révisée | 2.0.0 |
-| Démonstration | 1.0.0 |
+| Dossier de preuves | 1.1.0 |
 | Extraction archivée | 20 septembre 2026 |
 | Révision de l’évaluation | 21 septembre 2026, sans nouvelle extraction |
 

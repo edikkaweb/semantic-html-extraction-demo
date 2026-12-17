@@ -60,3 +60,51 @@ test('generated HTML uses only local resources and all local references resolve 
  const dist=path.join(root,'dist');const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(f=>f.isDirectory()?walk(path.join(p,f.name)):[path.join(p,f.name)]);
  for(const file of walk(dist).filter(f=>f.endsWith('.html'))){const html=fs.readFileSync(file,'utf8');assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,file);assert(!html.includes('<iframe'),file);for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const url=m[1].replace(/&amp;/g,'&');if(/^(https?:|#)/.test(url))continue;const pathname=url.split(/[?#]/)[0];const target=pathname.startsWith('/semantic-html-extraction-demo/')?path.join(dist,pathname.slice('/semantic-html-extraction-demo/'.length)):path.resolve(path.dirname(file),pathname);assert(fs.existsSync(target),file+' -> '+url);}for(const m of html.matchAll(/<(?:script|img)[^>]+src="([^"]+)"/g))assert(!/^https?:/.test(m[1]),file);}
 });
+
+test('CSV follows all revised observations and links the same pair in both languages',()=>{
+ const rows=fs.readFileSync(path.join(root,'dist/data/results.csv'),'utf8').trimEnd().split('\r\n');
+ const cells=line=>line.slice(1,-1).split('","');
+ const keys=cells(rows.shift());
+ assert.equal(rows.length,84);
+ const unique=new Set();
+ for(const row of rows){
+   const parts=cells(row);
+   assert.equal(parts.length,keys.length);
+   const item=Object.fromEntries(keys.map((k,i)=>[k,parts[i]]));
+   const c=data.cases.find(x=>x.id===item.document_id),v=c.outcomes[item.tool].verdict;
+   unique.add(c.id+'-'+item.tool);
+   assert.equal(item.status,v.status);
+   for(const k of keys.slice(8,-2))assert.equal(item[k],v.status==='ok'?String(v[k]??''):'');
+   for(const ui of ['fr','en']){
+     const url=new URL(item['proof_'+ui]);
+     const file='cases/'+ui+'-'+c.family+'-'+c.language+'-'+item.tool+'.html';
+     assert.equal(url.pathname,'/semantic-html-extraction-demo/'+file);
+     assert.equal(url.hash,'#comparison');
+     assert.ok(fs.existsSync(path.join(root,'dist',file)));
+   }
+ }
+ assert.equal(unique.size,84);
+});
+test('all generated checksums resolve, including the publication manifest',()=>{
+ const dir=path.join(root,'dist');
+ const lines=fs.readFileSync(path.join(dir,'SHA256SUMS.txt'),'utf8').trimEnd().split('\n');
+ const manifest=JSON.parse(fs.readFileSync(path.join(dir,'build-manifest.json')));
+ assert.equal(lines.length,manifest.files.length+1);
+ for(const line of lines){
+   const [digest,file]=line.split('  ');
+   assert.equal(hash(fs.readFileSync(path.join(dir,file))),digest,file);
+ }
+});
+
+test('the replay stays separate from the archive and documents the only two changed verdicts',()=>{
+ const replay=JSON.parse(fs.readFileSync(path.join(root,'docs/replay/evidence.json')));
+ assert.equal(replay.zip_sha256,data.provenance.sha256);
+ const suite=Object.values(replay).find(section=>section.changes);
+ assert.equal(suite.identical_verdicts,82);
+ assert.deepEqual(suite.changes.map(c=>c.id).sort(),['table-en-2','table-fr-2']);
+ assert.ok(suite.changes.every(c=>c.tool==='trafilatura' && c.fields.column_header_relation.join(',')==='not_explicit,explicit'));
+ for(const file of ['index.html','index-en.html']){
+   const html=fs.readFileSync(path.join(root,'dist',file),'utf8');
+   assert.match(html,/docs\/replay/);assert.match(html,/Trafilatura 2.4.0/);
+ }
+});

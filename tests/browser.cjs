@@ -44,16 +44,24 @@ const report={date:new Date().toISOString(),base,engine,allComparisons:[],scenar
  await p2.goto(base+'?tool=unknown');assert.equal(await p2.locator('#parameter-notice').isVisible(),true);assert.equal(await p2.locator('body').getAttribute('data-tool'),'readability');
  await p2.goto(base+'?tool=justext&tool=readability');assert.equal(await p2.locator('#parameter-notice').isVisible(),true);
  await p2.goto(base);await p2.keyboard.press('Tab');assert.equal(await p2.evaluate(()=>document.activeElement.className),'skip');await p2.keyboard.press('Enter');
+ const example = base+'cases/fr-caveat-fr-readability.html#comparison';
+ await p2.goto(example.split('#')[0]);
  let hitCode=false,hitSelect=false,hitSummary=false;
  for(let i=0;i<35;i++){await p2.keyboard.press('Tab');const el=await p2.evaluate(()=>({tag:document.activeElement.tagName,outline:getComputedStyle(document.activeElement).outlineStyle,focus:document.activeElement.matches(':focus-visible')}));if(['PRE','SELECT','SUMMARY'].includes(el.tag)){assert(el.focus&&el.outline!=='none');hitCode ||=el.tag==='PRE';hitSelect ||=el.tag==='SELECT';hitSummary ||=el.tag==='SUMMARY';if(el.tag==='SUMMARY'){await p2.keyboard.press('Enter');assert.equal(await p2.locator('.proof').first().getAttribute('open'),'');break;}}}
  assert(hitCode&&hitSelect&&hitSummary,'keyboard reaches selectors, source regions and proof summary');report.keyboard={passed:true};
  const axeFile=process.env.AXE_PATH||require.resolve('axe-core/axe.min.js');
- for(const ui of ['fr','en'])for(const page of ['index','method','real','sources']){
-  await p2.goto(base+(page==='index'?(ui==='fr'?'index.html':'index-en.html'):`${ui}-${page}.html`));
-  if(page==='index')await p2.locator('.proof summary').first().click();
+ for(const ui of ['fr','en'])for(const page of ['index','case','browse','method','real','sources']){
+  await p2.goto(base+(page==='case'?`cases/${ui}-caveat-fr-readability.html`:page==='index'?(ui==='fr'?'index.html':'index-en.html'):`${ui}-${page}.html`));
+  if(page==='index'){
+   assert.equal(await p2.locator('.proof-lead').isVisible(),true);
+   assert.deepEqual(await p2.locator('.proof-counts dd span').allTextContents(),['6','3']);
+   assert.equal(await p2.locator('.proof-links a').count(),6);
+   assert.ok((await p2.locator('.proof-primary').getAttribute('href')).endsWith('#experiment'));
+  }
+  if(page==='case')await p2.locator('.proof summary').first().click();
   await p2.addScriptTag({path:axeFile});const a=await p2.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','best-practice']}});return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,count:v.nodes.length}))};});report.axe.push({ui,page,...a});assert.equal(a.violations.length,0,JSON.stringify(a.violations));
  }
- await p2.goto(base);await p2.screenshot({path:path.join(out,'desktop-home.png')});await p2.goto(base+'#comparison');await p2.screenshot({path:path.join(out,'desktop-comparison.png')});await p2.setViewportSize({width:390,height:844});await p2.goto(base+'#comparison');await p2.screenshot({path:path.join(out,'mobile-comparison.png')});
+ await p2.goto(base);await p2.screenshot({path:path.join(out,'desktop-home.png')});await p2.goto(example);await p2.screenshot({path:path.join(out,'desktop-comparison.png')});await p2.setViewportSize({width:390,height:844});await p2.goto(example);await p2.screenshot({path:path.join(out,'mobile-comparison.png')});
  await c.close();report.passed=true;
  }catch(e){report.error=e.stack;process.exitCode=1;}finally{await browser.close();fs.writeFileSync(path.join(out,'browser-'+engine+'.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,comparisons:report.allComparisons.length,scenarios:report.scenarios.length,axe:report.axe.length,error:report.error},null,2));}
 })();
